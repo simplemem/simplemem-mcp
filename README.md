@@ -1,5 +1,7 @@
 # simplemem: hosted MCP memory for every AI you use
 
+[![simplemem MCP connector](https://glama.ai/mcp/connectors/com.simplemem/memory/badges/score.svg)](https://glama.ai/mcp/connectors/com.simplemem/memory)
+
 [simplemem.com](https://simplemem.com) is a hosted remote MCP server that gives all your AI assistants one shared memory. Claude, Cursor, Claude Code, VS Code, Codex, and your agents read and write the same memories, and you can see and edit every one of them in a web dashboard.
 
 - **One memory across tools.** Tell Claude your preferences once; Cursor and your other agents remember them too.
