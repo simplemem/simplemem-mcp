@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.simplemem/memory",
+  "title": "simplemem",
+  "description": "One shared memory for all your AI assistants. Read, edit, and export every memory in a dashboard.",
+  "version": "1.3.0",
+  "websiteUrl": "https://simplemem.com",
+  "icons": [
+    {
+      "src": "https://simplemem.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://simplemem.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. Clients with MCP OAuth (Claude.ai, ChatGPT, Cursor) just sign in. Others: Bearer YOUR_ACCESS_KEY from simplemem.com",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
