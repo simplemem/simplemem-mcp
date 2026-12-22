@@ -1,11 +1,13 @@
-# simplemem: hosted MCP memory for every AI you use
+# simplemem: one memory for all your coding agents
 
 [![simplemem MCP connector](https://glama.ai/mcp/connectors/com.simplemem/memory/badges/score.svg)](https://glama.ai/mcp/connectors/com.simplemem/memory)
 
-[simplemem.com](https://simplemem.com) is a hosted remote MCP server that gives all your AI assistants one shared memory. Claude, Cursor, Claude Code, VS Code, Codex, and your agents read and write the same memories, and you can see and edit every one of them in a web dashboard.
+[simplemem.com](https://simplemem.com) is a hosted MCP server that gives your coding agents one shared memory. Claude Code, Codex, OpenCode, Cursor and VS Code read and write the same memories, and so do Claude.ai and ChatGPT. You can see and edit every one of them in a web dashboard.
 
-- **One memory across tools.** Tell Claude your preferences once; Cursor and your other agents remember them too.
-- **Readable and editable.** Every memory is one short line in your dashboard, labeled with the AI that saved it ("via Cursor").
+- **One memory across agents and machines.** Tell Claude Code once, and Codex can use it too.
+- **Loads by itself.** Claude Code and OpenCode get your newest memories when a session starts. Codex needs one line in `AGENTS.md`.
+- **Knows your projects.** A memory can belong to one git repo, or be shared by all of them.
+- **Readable and editable.** Every memory is one short line in your dashboard, labeled with the agent that saved it ("via Codex").
 - **Nothing saved behind your back.** Memories are only written when your AI calls `add_memory` or you add them yourself.
 - **Export or delete anytime.** JSON export and import are built in.
 - **Nothing to run.** No local server or database.
@@ -22,18 +24,6 @@ Get a free access key at [simplemem.com](https://simplemem.com) (sign in with Go
 
 ## Setup
 
-### Claude.ai (web, desktop, mobile)
-
-1. In Claude, open **Settings → Connectors → Add custom connector**.
-2. Name it `simplemem` and use `https://simplemem.com/api/mcp` as the URL.
-3. Click **Connect**, sign in with Google, and click **Allow**.
-
-No key needed. The connector then works in Claude on web, desktop, and mobile. [Full guide](https://simplemem.com/integrations/claude-ai)
-
-### ChatGPT (developer mode)
-
-Create a custom MCP app with URL `https://simplemem.com/api/mcp` and OAuth authentication, then sign in and click **Allow**. OpenAI currently limits which plans can use write tools in custom connectors. [Full guide](https://simplemem.com/integrations/chatgpt)
-
 ### Claude Code
 
 ```bash
@@ -42,7 +32,31 @@ claude mcp add --transport http --scope user simplemem https://simplemem.com/api
 
 [Full guide](https://simplemem.com/integrations/claude-code)
 
-### Cursor
+### Codex
+
+Set your key in the `SIMPLEMEM_KEY` environment variable (for example in your shell profile), then run:
+
+```bash
+codex mcp add simplemem --url https://simplemem.com/api/mcp --bearer-token-env-var SIMPLEMEM_KEY
+```
+
+To load memories on its own, Codex also needs this line in `~/.codex/AGENTS.md`:
+
+```
+At the start of a task, call simplemem get_memories with `project` set to this repo's git remote (owner/repo). Save lasting decisions, preferences and corrections with add_memory.
+```
+
+[Full guide](https://simplemem.com/integrations/codex)
+
+### OpenCode
+
+```bash
+opencode mcp add simplemem --global --url https://simplemem.com/api/mcp --header "Authorization=Bearer YOUR_ACCESS_KEY"
+```
+
+[Full guide](https://simplemem.com/integrations/opencode)
+
+### Cursor / Grok Build
 
 Add to `~/.cursor/mcp.json`:
 
@@ -82,17 +96,17 @@ The dashboard also has an **Add to Cursor** button. [Full guide](https://simplem
 
 [Full guide](https://simplemem.com/integrations/vscode)
 
-### Codex
+### Claude.ai (web, desktop, mobile)
 
-`~/.codex/config.toml`, with your key in the `SIMPLEMEM_KEY` environment variable:
+1. In Claude, open **Settings → Connectors → Add custom connector**.
+2. Name it `simplemem` and use `https://simplemem.com/api/mcp` as the URL.
+3. Click **Connect**, sign in with Google, and click **Allow**.
 
-```toml
-[mcp_servers.simplemem]
-url = "https://simplemem.com/api/mcp"
-bearer_token_env_var = "SIMPLEMEM_KEY"
-```
+No key needed. The connector then works in Claude on web, desktop, and mobile. [Full guide](https://simplemem.com/integrations/claude-ai)
 
-[Full guide](https://simplemem.com/integrations/codex)
+### ChatGPT (developer mode)
+
+Create a custom MCP app with URL `https://simplemem.com/api/mcp` and OAuth authentication, then sign in and click **Allow**. OpenAI currently limits which plans can use write tools in custom connectors. [Full guide](https://simplemem.com/integrations/chatgpt)
 
 ### Claude Desktop (config file)
 
@@ -124,8 +138,8 @@ If you'd rather not use the Claude.ai connector, use `mcp-remote` in `claude_des
 
 | Tool | What it does |
 |---|---|
-| `get_memories` | Returns your memories, newest first. Optional `query` (all words must match) and `limit` (default 100, max 200). Read-only. |
-| `add_memory` | Saves one short, standalone fact. |
+| `get_memories` | Returns your memories, newest first. Optional `project` (that repo plus shared memories), `query` (keywords; closest matches if none has every word) and `limit` (default 100, max 200). Read-only. |
+| `add_memory` | Saves one short, standalone fact. Optional `project` (`owner/repo`). Saving the same fact twice keeps one copy. |
 | `update_memory` | Replaces a memory when a fact changes. |
 | `delete_memory` | Deletes a memory when you ask your AI to forget something. |
 
@@ -138,7 +152,7 @@ See [simplemem.com/pricing](https://simplemem.com/pricing).
 
 ## Links
 
-- [Docs](https://simplemem.com/docs) · [API reference](https://simplemem.com/api-reference) · [All integrations](https://simplemem.com/integrations) · [Compare](https://simplemem.com/compare) · [Changelog](https://simplemem.com/changelog)
+- [Memory for coding agents](https://simplemem.com/coding-agents) · [Guides](https://simplemem.com/guides) · [Docs](https://simplemem.com/docs) · [API reference](https://simplemem.com/api-reference) · [All integrations](https://simplemem.com/integrations) · [Compare](https://simplemem.com/compare) · [Changelog](https://simplemem.com/changelog)
 - Support: support@simplemem.com
 
 Don't store passwords, payment details, or ID numbers in any AI memory, including this one.
